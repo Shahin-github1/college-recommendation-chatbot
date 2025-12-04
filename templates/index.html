@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot & Team Page</title>
+
+    <!-- Load CSS using Flask url_for -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <!-- Emoji Picker CDN -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js"
+    ></script>
+  </head>
+
+  <body class="light-mode">
+    <div class="top-bar">
+      <button id="toggleMode">Switch to Dark Mode</button>
+      <button id="toggleTeam">Show Team</button>
+    </div>
+
+    <div class="chat-container">
+      <button id="chat-toggle">💬</button>
+
+      <div id="chat-box" class="chat-box hidden">
+        <div class="chat-header">Helper Chatbot</div>
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <div class="chat-input-area">
+          <button id="emoji-button">😊</button>
+          <input type="text" id="chat-input" placeholder="Type a message..." />
+          <button id="voice-button">🎤</button>
+          <button id="send-button">➡️</button>
+          <emoji-picker id="native-emoji-picker" class="hidden"></emoji-picker>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-container hidden" id="team-page"></div>
+
+    <!-- Spacer pushes content to next scroll page -->
+    <div class="spacer"></div>
+
+    <!-- Welcome content shown on next scroll page -->
+    <section class="main-content" id="main-content">
+      <h1>Welcome to Our College Recommendation Chatbot</h1>
+      <p>
+        This is your personal helper chatbot to help u with finding the best
+        college for you. Ask it anything related to finding the best suitable
+        college or explore our awesome team!
+      </p>
+
+      <h2>INTRODUCTION TO OUR CHATBOT</h2>
+      <p>
+        Choosing the right college after class 12 can be a challenging task.
+        With so many options available, it’s easy to feel overwhelmed. Our
+        AI-powered chatbot helps simplify this process by providing personalized
+        college recommendations based on your marks, location, course interests,
+        and career goals. It gathers all the necessary information in one place,
+        making it easy for you to compare and choose the best options. With just
+        a few simple questions, you can confidently find the colleges that match
+        your preferences and take the next step in your educational journey.
+      </p>
+
+      <h3>ABSTRACT</h3>
+      <p>
+        A chatbot, or chatterbot, is a software application used to conduct an
+        online chat conversation via text or text-to-speech, instead of
+        providing direct contact with a live human agent (Wikipedia.org, n.d.).
+        In our chatbot, users can find appropriate colleges or universities
+        based on their needs and eligibility, allowing them to choose among
+        options without having to browse multiple websites. Additionally, our
+        chatbot helps users find details about colleges or universities, which
+        we have implemented using our problem-solving and technical skills. We
+        utilize a machine learning model to classify the dataset effectively.
+      </p>
+
+      <p>
+        Click the chat icon to start chatting, or check out the team by clicking
+        "Show Team".
+      </p>
+    </section>
+
+    <!-- Load JS using Flask url_for -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <div style="height: 40px"></div>
+    <!-- ✅ Spacer added here -->
+
+    <footer class="footer">
+      <p>&copy; 2025 College Enquiry Chatbot . All rights reserved.</p>
+    </footer>
+  </body>
+</html>
